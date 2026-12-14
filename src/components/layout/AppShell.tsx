@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = usePersistentState("mv.sidebar", false);
   const [more, setMore] = useState(false);
-  const items = NAV.filter((n) => role && n.roles.includes(role));
+  const items = NAV;
   const primary = items.length > 5 ? items.slice(0, 4) : items;
   const label = (n: (typeof NAV)[number]) => (n.to === "/store" && role === "doctor" ? t("nav.carePlans") : t(n.key));
 
