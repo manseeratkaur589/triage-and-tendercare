@@ -5,7 +5,7 @@ import hi from "@/locales/hi.json";
 import zhTW from "@/locales/zh-TW.json";
 import { usePersistentState } from "./usePersistentState";
 
-export type TKey = keyof typeof en;
+export type TKey = keyof typeof en & string;
 export const LANGUAGES = [
   { code: "en", label: "English", short: "EN" },
   { code: "zh-TW", label: "繁體中文", short: "繁" },

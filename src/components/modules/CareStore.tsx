@@ -10,6 +10,8 @@ import { useCare } from "@/context/CareContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { CATALOG, catalogItem, money } from "@/lib/catalog";
 
+type DeviceId = "oximeter" | "thermometer" | "dressing" | "bpcuff" | "glucometer" | "nebulizer";
+
 export function CareStore() {
   const { t } = useLanguage();
   const { role } = useAuthRole();
@@ -90,7 +92,7 @@ export function CareStore() {
             {CATALOG.filter((c) => c.kind === "device").map((c, i) => (
               <motion.div key={c.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: i * 0.04 }} className="flex flex-col rounded-xl border border-border bg-background/40 p-3">
                 <div className="font-medium">{t(`item.${c.id}`)}</div>
-                <p className="mt-1 flex-1 text-xs text-muted-foreground">{t(`item.${c.id}.desc`)}</p>
+                <p className="mt-1 flex-1 text-xs text-muted-foreground">{t(`item.${c.id as DeviceId}.desc`)}</p>
                 <div className="mt-3 flex items-center justify-between">
                   <span className="font-mono text-lg font-semibold text-teal">{money(c.price)}</span>
                   {isPatient && (

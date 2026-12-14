@@ -220,7 +220,7 @@ function Landing() {
               <p className="mt-3 text-sm text-muted-foreground">{t(p.body)}</p>
               <ul className="mt-4 flex-1 space-y-2 text-sm">
                 {p.points.map((k) => (
-                  <li key={k} className="flex gap-2">
+                  <li key={String(k)} className="flex gap-2">
                     <Check className={cn("mt-0.5 size-4 shrink-0", p.text)} /> {t(k)}
                   </li>
                 ))}

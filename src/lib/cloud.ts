@@ -9,10 +9,17 @@ import type { Role } from "@/context/AuthRoleContext";
 import type { CatalogItem } from "./catalog";
 import type { Vitals } from "./clinical";
 
-const must = <T>(res: { data: T; error: { message: string } | null }): T => {
+const must = <T>(res: { data: T; error: { message: string } | null }): NonNullable<T> => {
+  if (res.error) throw new Error(res.error.message);
+  if (res.data == null) throw new Error("No data returned");
+  return res.data;
+};
+/** Like must(), for single-row lookups where "no row" is a valid answer. */
+const maybe = <T>(res: { data: T; error: { message: string } | null }): T => {
   if (res.error) throw new Error(res.error.message);
   return res.data;
 };
+type JsonValue = NonNullable<Json>;
 
 export interface Account {
   role: Role | null;
@@ -30,12 +37,12 @@ export async function fetchAccount(uid: string): Promise<Account> {
     supabase.from("user_roles").select("role").eq("user_id", uid).limit(1),
     supabase.from("profiles").select("display_name, doctor_id").eq("id", uid).maybeSingle(),
   ]);
-  const p = must(profile);
+  const p = maybe(profile);
   return { role: must(roles)[0]?.role ?? null, name: p?.display_name ?? "", doctorId: p?.doctor_id ?? null };
 }
 
 export async function claimRole(role: Role, name: string) {
-  must(await supabase.rpc("claim_role", { _role: role, _name: name }));
+  maybe(await supabase.rpc("claim_role", { _role: role, _name: name }));
 }
 
 export async function fetchDoctors(): Promise<Person[]> {
@@ -88,14 +95,14 @@ export async function fetchThread(patientId: string) {
 }
 
 export async function insertMessage(patientId: string, senderId: string, from: Message["from"], body: Omit<Message, "id" | "at" | "from">) {
-  must(await supabase.from("messages").insert({ patient_id: patientId, sender_id: senderId, sender_role: from, body: body as unknown as Json }).select("id"));
+  must(await supabase.from("messages").insert({ patient_id: patientId, sender_id: senderId, sender_role: from, body: body as unknown as JsonValue }).select("id"));
 }
 
 export async function insertPrescription(patientId: string, doctorId: string, items: RxItem[], note?: string) {
   const rx = must(
     await supabase
       .from("prescriptions")
-      .insert({ patient_id: patientId, doctor_id: doctorId, items: items as unknown as Json, note: note ?? null })
+      .insert({ patient_id: patientId, doctor_id: doctorId, items: items as unknown as JsonValue, note: note ?? null })
       .select("id")
       .single(),
   );
@@ -103,11 +110,11 @@ export async function insertPrescription(patientId: string, doctorId: string, it
 }
 
 export async function insertOrder(patientId: string, itemIds: string[], total: number, rxId?: string) {
-  must(await supabase.from("orders").insert({ patient_id: patientId, item_ids: itemIds as unknown as Json, total, prescription_id: rxId ?? null }).select("id"));
+  must(await supabase.from("orders").insert({ patient_id: patientId, item_ids: itemIds as unknown as JsonValue, total, prescription_id: rxId ?? null }).select("id"));
 }
 
 export async function fetchVitals(patientId: string): Promise<Vitals | null> {
-  const v = must(await supabase.from("vitals").select("bpm, temp_c, spo2").eq("patient_id", patientId).maybeSingle());
+  const v = maybe(await supabase.from("vitals").select("bpm, temp_c, spo2").eq("patient_id", patientId).maybeSingle());
   return v ? { bpm: v.bpm, tempC: Number(v.temp_c), spo2: v.spo2 } : null;
 }
 
