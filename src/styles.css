@@ -70,78 +70,106 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-teal: var(--teal);
+  --color-cyan: var(--cyan);
+  --color-indigo: var(--indigo);
+  --color-coral: var(--coral);
+  --color-amber: var(--amber);
+  --color-role: var(--role);
+  --color-glass-border: var(--glass-border);
+  --color-scan: var(--scan);
+  --color-on-accent: var(--on-accent);
+  --font-display: "Space Grotesk", "Noto Sans TC", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans TC", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.9rem;
+  /* Brand + functional accents (shared by both themes) */
+  --teal: oklch(0.704 0.14 182.503); /* #14B8A6 healthy vitals, healing tissue */
+  --cyan: oklch(0.715 0.143 215.221); /* #06B6D4 AI polygons, wireframes */
+  --indigo: oklch(0.585 0.233 277.117); /* #6366F1 doctor tools */
+  --coral: oklch(0.645 0.246 16.439); /* #F43F5E fever, necrosis, mismatch */
+  --amber: oklch(0.82 0.16 84);
+  --role: var(--cyan);
+  --on-accent: oklch(0.99 0 0);
+  --scan: oklch(0.1 0.02 265); /* medical image viewport backdrop */
+
+  /* Light clinical canvas */
+  --background: oklch(0.972 0.008 240);
+  --foreground: oklch(0.2 0.04 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.2 0.04 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.2 0.04 265);
+  --primary: oklch(0.56 0.12 215);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.012 240);
+  --secondary-foreground: oklch(0.25 0.04 265);
+  --muted: oklch(0.945 0.01 240);
+  --muted-foreground: oklch(0.48 0.035 257);
+  --accent: oklch(0.93 0.025 215);
+  --accent-foreground: oklch(0.25 0.04 265);
+  --destructive: var(--coral);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.89 0.015 240);
+  --input: oklch(0.89 0.015 240);
+  --ring: var(--cyan);
+  --glass-border: oklch(0.6 0.12 232 / 22%);
+  --glass-bg: oklch(1 0 0 / 72%);
+  --grid-line: oklch(0.5 0.08 232 / 8%);
+  --shadow-glow: 0 10px 40px -18px oklch(0.5 0.12 232 / 35%);
+  --chart-1: var(--teal);
+  --chart-2: var(--cyan);
+  --chart-3: var(--indigo);
+  --chart-4: var(--amber);
+  --chart-5: var(--coral);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.2 0.04 265);
+  --sidebar-primary: var(--cyan);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.012 240);
+  --sidebar-accent-foreground: oklch(0.25 0.04 265);
+  --sidebar-border: oklch(0.89 0.015 240);
+  --sidebar-ring: var(--cyan);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
+  /* Dark clinical canvas: Deep Obsidian Navy #060B19, glass cards #0F172A */
+  --background: oklch(0.155 0.035 265);
+  --foreground: oklch(0.95 0.012 240);
   --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --card-foreground: oklch(0.95 0.012 240);
   --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --popover-foreground: oklch(0.95 0.012 240);
+  --primary: var(--cyan);
+  --primary-foreground: oklch(0.14 0.03 265);
+  --secondary: oklch(0.27 0.04 262);
+  --secondary-foreground: oklch(0.95 0.012 240);
+  --muted: oklch(0.25 0.04 262);
+  --muted-foreground: oklch(0.72 0.035 250);
+  --accent: oklch(0.29 0.05 250);
+  --accent-foreground: oklch(0.97 0.01 240);
+  --border: oklch(0.746 0.16 232.661 / 15%);
+  --input: oklch(0.746 0.16 232.661 / 22%);
+  --glass-border: oklch(0.746 0.16 232.661 / 15%); /* rgba(56,189,248,.15) */
+  --glass-bg: oklch(0.208 0.042 265.755 / 62%);
+  --grid-line: oklch(0.746 0.16 232.661 / 6%);
+  --shadow-glow: 0 18px 60px -24px oklch(0.715 0.143 215 / 45%);
+  --sidebar: oklch(0.18 0.04 265);
+  --sidebar-foreground: oklch(0.95 0.012 240);
+  --sidebar-accent: oklch(0.27 0.04 262);
+  --sidebar-accent-foreground: oklch(0.95 0.012 240);
+  --sidebar-border: oklch(0.746 0.16 232.661 / 15%);
+}
+
+[data-role="doctor"] {
+  --role: var(--indigo);
+}
+[data-role="patient"] {
+  --role: var(--teal);
 }
 
 @layer base {
@@ -149,8 +177,72 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Translucent glass card used across every module */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Page backdrop: faint clinical grid with two accent glows */
+@utility canvas-bg {
+  background-image:
+    radial-gradient(60rem 36rem at 85% -10%, color-mix(in oklab, var(--role) 16%, transparent), transparent 70%),
+    radial-gradient(48rem 30rem at -10% 110%, color-mix(in oklab, var(--cyan) 12%, transparent), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    32px 32px,
+    32px 32px;
+}
+
+@utility glow-role {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--role) 45%, transparent),
+    0 12px 36px -14px color-mix(in oklab, var(--role) 70%, transparent);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--teal), var(--cyan) 45%, var(--indigo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility laser {
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--cyan) 85%, transparent));
+  box-shadow: 0 0 24px 4px color-mix(in oklab, var(--cyan) 60%, transparent);
+}
+
+@utility safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

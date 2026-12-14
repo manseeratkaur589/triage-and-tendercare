@@ -10,33 +10,129 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalRouteImport } from './routes/_portal'
+import { Route as PortalChatRouteImport } from './routes/_portal.chat'
+import { Route as PortalDashboardRouteImport } from './routes/_portal.dashboard'
+import { Route as PortalDermatologyRouteImport } from './routes/_portal.dermatology'
+import { Route as PortalLabRouteImport } from './routes/_portal.lab'
+import { Route as PortalRadiologyRouteImport } from './routes/_portal.radiology'
+import { Route as PortalStoreRouteImport } from './routes/_portal.store'
+import { Route as PortalVerifierRouteImport } from './routes/_portal.verifier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/_portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalChatRoute = PortalChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalDashboardRoute = PortalDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalDermatologyRoute = PortalDermatologyRouteImport.update({
+  id: '/dermatology',
+  path: '/dermatology',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalLabRoute = PortalLabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalRadiologyRoute = PortalRadiologyRouteImport.update({
+  id: '/radiology',
+  path: '/radiology',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalStoreRoute = PortalStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalVerifierRoute = PortalVerifierRouteImport.update({
+  id: '/verifier',
+  path: '/verifier',
+  getParentRoute: () => PortalRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chat': typeof PortalChatRoute
+  '/dashboard': typeof PortalDashboardRoute
+  '/dermatology': typeof PortalDermatologyRoute
+  '/lab': typeof PortalLabRoute
+  '/radiology': typeof PortalRadiologyRoute
+  '/store': typeof PortalStoreRoute
+  '/verifier': typeof PortalVerifierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chat': typeof PortalChatRoute
+  '/dashboard': typeof PortalDashboardRoute
+  '/dermatology': typeof PortalDermatologyRoute
+  '/lab': typeof PortalLabRoute
+  '/radiology': typeof PortalRadiologyRoute
+  '/store': typeof PortalStoreRoute
+  '/verifier': typeof PortalVerifierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_portal': typeof PortalRouteWithChildren
+  '/_portal/chat': typeof PortalChatRoute
+  '/_portal/dashboard': typeof PortalDashboardRoute
+  '/_portal/dermatology': typeof PortalDermatologyRoute
+  '/_portal/lab': typeof PortalLabRoute
+  '/_portal/radiology': typeof PortalRadiologyRoute
+  '/_portal/store': typeof PortalStoreRoute
+  '/_portal/verifier': typeof PortalVerifierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/dashboard'
+    | '/dermatology'
+    | '/lab'
+    | '/radiology'
+    | '/store'
+    | '/verifier'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chat'
+    | '/dashboard'
+    | '/dermatology'
+    | '/lab'
+    | '/radiology'
+    | '/store'
+    | '/verifier'
+  id:
+    | '__root__'
+    | '/'
+    | '/_portal'
+    | '/_portal/chat'
+    | '/_portal/dashboard'
+    | '/_portal/dermatology'
+    | '/_portal/lab'
+    | '/_portal/radiology'
+    | '/_portal/store'
+    | '/_portal/verifier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PortalRoute: typeof PortalRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +144,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_portal': {
+      id: '/_portal'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_portal/chat': {
+      id: '/_portal/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof PortalChatRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/dashboard': {
+      id: '/_portal/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof PortalDashboardRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/dermatology': {
+      id: '/_portal/dermatology'
+      path: '/dermatology'
+      fullPath: '/dermatology'
+      preLoaderRoute: typeof PortalDermatologyRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/lab': {
+      id: '/_portal/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof PortalLabRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/radiology': {
+      id: '/_portal/radiology'
+      path: '/radiology'
+      fullPath: '/radiology'
+      preLoaderRoute: typeof PortalRadiologyRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/store': {
+      id: '/_portal/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof PortalStoreRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/_portal/verifier': {
+      id: '/_portal/verifier'
+      path: '/verifier'
+      fullPath: '/verifier'
+      preLoaderRoute: typeof PortalVerifierRouteImport
+      parentRoute: typeof PortalRoute
+    }
   }
 }
 
+interface PortalRouteChildren {
+  PortalChatRoute: typeof PortalChatRoute
+  PortalDashboardRoute: typeof PortalDashboardRoute
+  PortalDermatologyRoute: typeof PortalDermatologyRoute
+  PortalLabRoute: typeof PortalLabRoute
+  PortalRadiologyRoute: typeof PortalRadiologyRoute
+  PortalStoreRoute: typeof PortalStoreRoute
+  PortalVerifierRoute: typeof PortalVerifierRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalChatRoute: PortalChatRoute,
+  PortalDashboardRoute: PortalDashboardRoute,
+  PortalDermatologyRoute: PortalDermatologyRoute,
+  PortalLabRoute: PortalLabRoute,
+  PortalRadiologyRoute: PortalRadiologyRoute,
+  PortalStoreRoute: PortalStoreRoute,
+  PortalVerifierRoute: PortalVerifierRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PortalRoute: PortalRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

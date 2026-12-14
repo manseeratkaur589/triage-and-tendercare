@@ -16,12 +16,18 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        role: "bg-role text-on-accent shadow-lg hover:brightness-110 glow-role",
+        teal: "bg-teal text-on-accent shadow-lg hover:brightness-110",
+        indigo: "bg-indigo text-on-accent shadow-lg hover:brightness-110",
+        coral: "bg-coral text-on-accent shadow-lg hover:brightness-110",
+        glass: "glass text-foreground hover:border-role/60",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        xl: "h-12 rounded-xl px-6 text-base",
       },
     },
     defaultVariants: {
