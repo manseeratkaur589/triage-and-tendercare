@@ -315,5 +315,6 @@
   "partner.yourDoctor": "Your doctor: {name}",
   "partner.noDoctors": "No doctors have registered yet.",
   "partner.patients": "Your patients",
-  "partner.noPatients": "No patients have chosen you yet. Ask a patient to pick you as their doctor."
+   "partner.noPatients": "No patients have chosen you yet. Ask a patient to pick you as their doctor.",
+  "nav.medications": "Pill Safety"
 }

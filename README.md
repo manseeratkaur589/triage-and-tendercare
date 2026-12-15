@@ -38,3 +38,21 @@ npm install
 npm run dev
 Use code with caution.
 Disclaimer: Demonstration prototype only. Not a certified medical device and not a substitute for professional clinical diagnosis.
+
+ Intelligent Pill Safety & Healthcare Portal
+
+🔗 **Repo:** https://github.com
+
+### 💊 Pill Safety & Medication Adherence Assistant (`/medications`)
+- **Problem:** Elderly patients often confuse similar tablets, struggle with tiny English labels, or accidentally overdose on duplicate active ingredients across different brands (e.g., *Dolo 650* + *Combiflam* both containing Paracetamol).
+- **Solution:** A browser-based OCR medicine scanner and multilingual voice assistant built into **MedVision OS**.
+
+**Core Features:**
+- **Live OCR Scanner:** Reads medicine names/ingredients from strip photos via `Tesseract.js` + 4 interactive demo samples.
+- **Overdose & Duplicate Alerts:** Detects overlapping active ingredients in the daily pill box.
+- **Voice Instructions:** Reads dosage & meal rules aloud in **English**, **Hindi**, and **Punjabi**.
+- **Daily Routine:** Auto-sorts medicines into **Morning / Afternoon / Night** schedules.
+
+**Stack:** React, TypeScript, Vite, Tailwind CSS, TanStack Router, `Tesseract.js`, Web Speech API.
+
+> *Disclaimer: Decision-support prototype only; always verify prescriptions with a doctor or pharmacist.*

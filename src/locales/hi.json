@@ -315,5 +315,6 @@
   "partner.yourDoctor": "आपका डॉक्टर: {name}",
   "partner.noDoctors": "अभी कोई डॉक्टर पंजीकृत नहीं है।",
   "partner.patients": "आपके मरीज़",
-  "partner.noPatients": "अभी किसी मरीज़ ने आपको नहीं चुना। मरीज़ से कहें कि आपको डॉक्टर चुने।"
+  "partner.noPatients": "अभी किसी मरीज़ ने आपको नहीं चुना। मरीज़ से कहें कि आपको डॉक्टर चुने।",
+  "nav.medications": "दवा सुरक्षा"
 }

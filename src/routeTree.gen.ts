@@ -15,6 +15,7 @@ import { Route as PortalChatRouteImport } from './routes/_portal.chat'
 import { Route as PortalDashboardRouteImport } from './routes/_portal.dashboard'
 import { Route as PortalDermatologyRouteImport } from './routes/_portal.dermatology'
 import { Route as PortalLabRouteImport } from './routes/_portal.lab'
+import { Route as PortalMedicationsRouteImport } from './routes/_portal.medications'
 import { Route as PortalRadiologyRouteImport } from './routes/_portal.radiology'
 import { Route as PortalStoreRouteImport } from './routes/_portal.store'
 import { Route as PortalVerifierRouteImport } from './routes/_portal.verifier'
@@ -48,6 +49,11 @@ const PortalLabRoute = PortalLabRouteImport.update({
   path: '/lab',
   getParentRoute: () => PortalRoute,
 } as any)
+const PortalMedicationsRoute = PortalMedicationsRouteImport.update({
+  id: '/medications',
+  path: '/medications',
+  getParentRoute: () => PortalRoute,
+} as any)
 const PortalRadiologyRoute = PortalRadiologyRouteImport.update({
   id: '/radiology',
   path: '/radiology',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof PortalDashboardRoute
   '/dermatology': typeof PortalDermatologyRoute
   '/lab': typeof PortalLabRoute
+  '/medications': typeof PortalMedicationsRoute
   '/radiology': typeof PortalRadiologyRoute
   '/store': typeof PortalStoreRoute
   '/verifier': typeof PortalVerifierRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof PortalDashboardRoute
   '/dermatology': typeof PortalDermatologyRoute
   '/lab': typeof PortalLabRoute
+  '/medications': typeof PortalMedicationsRoute
   '/radiology': typeof PortalRadiologyRoute
   '/store': typeof PortalStoreRoute
   '/verifier': typeof PortalVerifierRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/_portal/dashboard': typeof PortalDashboardRoute
   '/_portal/dermatology': typeof PortalDermatologyRoute
   '/_portal/lab': typeof PortalLabRoute
+  '/_portal/medications': typeof PortalMedicationsRoute
   '/_portal/radiology': typeof PortalRadiologyRoute
   '/_portal/store': typeof PortalStoreRoute
   '/_portal/verifier': typeof PortalVerifierRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dermatology'
     | '/lab'
+    | '/medications'
     | '/radiology'
     | '/store'
     | '/verifier'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dermatology'
     | '/lab'
+    | '/medications'
     | '/radiology'
     | '/store'
     | '/verifier'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
     | '/_portal/dashboard'
     | '/_portal/dermatology'
     | '/_portal/lab'
+    | '/_portal/medications'
     | '/_portal/radiology'
     | '/_portal/store'
     | '/_portal/verifier'
@@ -179,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalLabRouteImport
       parentRoute: typeof PortalRoute
     }
+    '/_portal/medications': {
+      id: '/_portal/medications'
+      path: '/medications'
+      fullPath: '/medications'
+      preLoaderRoute: typeof PortalMedicationsRouteImport
+      parentRoute: typeof PortalRoute
+    }
     '/_portal/radiology': {
       id: '/_portal/radiology'
       path: '/radiology'
@@ -208,6 +227,7 @@ interface PortalRouteChildren {
   PortalDashboardRoute: typeof PortalDashboardRoute
   PortalDermatologyRoute: typeof PortalDermatologyRoute
   PortalLabRoute: typeof PortalLabRoute
+  PortalMedicationsRoute: typeof PortalMedicationsRoute
   PortalRadiologyRoute: typeof PortalRadiologyRoute
   PortalStoreRoute: typeof PortalStoreRoute
   PortalVerifierRoute: typeof PortalVerifierRoute
@@ -218,6 +238,7 @@ const PortalRouteChildren: PortalRouteChildren = {
   PortalDashboardRoute: PortalDashboardRoute,
   PortalDermatologyRoute: PortalDermatologyRoute,
   PortalLabRoute: PortalLabRoute,
+  PortalMedicationsRoute: PortalMedicationsRoute,
   PortalRadiologyRoute: PortalRadiologyRoute,
   PortalStoreRoute: PortalStoreRoute,
   PortalVerifierRoute: PortalVerifierRoute,

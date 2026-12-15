@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { FileCheck2, FlaskConical, LayoutDashboard, LogOut, MessagesSquare, MoreHorizontal, PanelLeftClose, PanelLeftOpen, ScanLine, ScanSearch, ShoppingBag, type LucideIcon } from "lucide-react";
+import { FileCheck2, FlaskConical, LayoutDashboard, LogOut, MessageSquare, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Pill, ScanLine, ScanSearch, ShoppingBag, type LucideIcon } from "lucide-react";
+
 import { useState, type ReactNode } from "react";
 import { BottomSheet, spring } from "@/components/common";
 import { VitalsBar } from "@/components/modules/VitalsBar";
@@ -11,17 +12,17 @@ import { usePersistentState } from "@/context/usePersistentState";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher, Logo, RoleSwitcher, ThemeToggle } from "./Controls";
 
-type NavTo = "/dashboard" | "/dermatology" | "/radiology" | "/verifier" | "/lab" | "/chat" | "/store";
+type NavTo = "/dashboard" | "/dermatology" | "/radiology" | "/verifier" | "/lab" | "/chat" | "/store" | "/medications";
 const NAV: { to: NavTo; key: TKey; icon: LucideIcon; roles: Role[] }[] = [
   { to: "/dashboard", key: "nav.dashboard", icon: LayoutDashboard, roles: ["doctor", "patient"] },
   { to: "/dermatology", key: "nav.dermatology", icon: ScanLine, roles: ["doctor", "patient"] },
   { to: "/radiology", key: "nav.radiology", icon: ScanSearch, roles: ["doctor"] },
   { to: "/verifier", key: "nav.verifier", icon: FileCheck2, roles: ["doctor"] },
   { to: "/lab", key: "nav.lab", icon: FlaskConical, roles: ["doctor"] },
-  { to: "/chat", key: "nav.chat", icon: MessagesSquare, roles: ["doctor", "patient"] },
-  { to: "/store", key: "nav.store", icon: ShoppingBag, roles: ["doctor", "patient"] },
+  { to: "/chat", key: "nav.chat", icon: MessageSquare, roles: ["doctor", "patient"] },
+    { to: "/medications", key: "nav.medications", icon: Pill, roles: ["doctor", "patient"] },
+  
 ];
-
 export function AppShell({ children }: { children: ReactNode }) {
   const { role, signOut } = useAuthRole();
   const { t } = useLanguage();
